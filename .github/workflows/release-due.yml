@@ -46,7 +46,12 @@ jobs:
       - name: Is a release due?
         id: due
         run: |
-          last=$(git describe --tags --abbrev=0)
+          last=$(git describe --tags --abbrev=0 --match 'v[0-9]*.[0-9]*.[0-9]*' --always)
+          if [[ $last != v* ]]; then
+            echo "The workflow skips release proposals until a version tag is reachable from HEAD."
+            echo "due=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           days=$(( ( $(date +%s) - $(git log -1 --format=%ct "$last") ) / 86400 ))
           commits=$(git rev-list --count "$last"..HEAD)
           major_minor="${last#v}"; patch="${major_minor##*.}"; prefix="${major_minor%.*}"

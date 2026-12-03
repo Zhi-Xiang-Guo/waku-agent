@@ -81,12 +81,14 @@ because a tag is not a release. So:
 - **A schedule backs the session check.** `.github/workflows/release-due.yml`
   runs Tuesday and Friday and opens a `release/vX.Y.Z` PR that changes only
   `__version__` when a release is due (14 or more days and 3 or more commits
-  past the last tag, or 10 or more commits). Open the PR and press "Approve and
+  past the last tag, or 10 or more commits). The schedule waits for a reachable
+  version tag before proposing a release. Open the PR and press "Approve and
   run workflows": GitHub holds a bot PR's checks until a person does. Merging
   that PR is the approval:
   `release-tag.yml` then tags the merge commit and starts `release.yml`. If the
-  tag step fails, push the tag by hand as above. To test the schedule, run
-  `release-due` from the Actions tab with `force` set, then close the PR.
+  tag step fails, push the tag by hand as above. Once the first version tag is
+  in place, run `release-due` from the Actions tab with `force` set to test the
+  schedule, then close the PR.
 - **A star is not a subscription.** GitHub notifies only people who watch the
   repo with Releases selected, so each release also gets an X post and a
   Discussions announcement, drafted by the agent and posted by Sean.
